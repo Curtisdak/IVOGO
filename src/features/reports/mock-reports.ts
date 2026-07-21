@@ -1,0 +1,66 @@
+import type { Report } from "@/features/reports/types";
+
+export const initialMockReports: Report[] = [
+  {
+    id: "report-driver-no-show",
+    userId: "user-jean",
+    userName: "Jean Kouassi",
+    tripId: "abj-yak-001",
+    reportedUserId: "driver-kouassi",
+    reportedUserName: "Kouassi O.",
+    category: "DRIVER_NO_SHOW",
+    title: "Conducteur absent au départ",
+    description:
+      "Le conducteur ne s'est pas présenté à la station et nous n'avons reçu aucune information avant l'heure prévue.",
+    status: "UNDER_REVIEW",
+    priority: "HIGH",
+    source: "TRIP",
+    createdAt: "2026-07-18T08:30:00.000Z",
+    updatedAt: "2026-07-18T11:00:00.000Z",
+  },
+  {
+    id: "report-price-changed",
+    userId: "user-jean",
+    userName: "Jean Kouassi",
+    tripId: "abj-yak-002",
+    category: "PRICE_CHANGED",
+    title: "Prix demandé différent",
+    description:
+      "Au point de départ, un montant supérieur au prix affiché dans IvoGo a été demandé aux voyageurs.",
+    status: "OPEN",
+    priority: "MEDIUM",
+    source: "TRIP",
+    createdAt: "2026-07-17T07:45:00.000Z",
+    updatedAt: "2026-07-17T07:45:00.000Z",
+  },
+  {
+    id: "report-suspicious-cancellation",
+    userId: "user-jean",
+    userName: "Jean Kouassi",
+    tripId: "abj-dal-005",
+    category: "SUSPICIOUS_CANCELLATION",
+    title: "Annulation après le départ",
+    description:
+      "Le trajet a été marqué comme annulé alors que plusieurs voyageurs indiquent qu'il avait déjà commencé.",
+    status: "UNDER_REVIEW",
+    priority: "HIGH",
+    source: "TRIP",
+    createdAt: "2026-07-15T12:10:00.000Z",
+    updatedAt: "2026-07-16T09:20:00.000Z",
+  },
+  {
+    id: "report-chat-abuse",
+    userId: "user-jean",
+    userName: "Jean Kouassi",
+    tripId: "yak-kgo-006",
+    category: "CHAT_ABUSE",
+    title: "Messages inappropriés dans le chat",
+    description:
+      "Un participant a envoyé plusieurs messages insultants dans le chat du trajet malgré les rappels au respect.",
+    status: "RESOLVED",
+    priority: "MEDIUM",
+    source: "CHAT",
+    createdAt: "2026-07-10T17:05:00.000Z",
+    updatedAt: "2026-07-12T14:30:00.000Z",
+  },
+];

@@ -1,0 +1,54 @@
+# Anti-Fraud Rules
+
+- QR code must be verified server-side in production.
+- QR code cannot be trusted only because it appears visually valid.
+- QR code should become unusable after scan.
+- QR code validation must check the booking, trip, passenger, driver, and token status.
+- A passenger cannot board twice with the same reservation.
+- Boarding cannot be confirmed from the passenger app alone; the driver scan is required.
+- After the first valid scan, the trip is considered in boarding mode.
+- Driver can start the trip only after at least one valid boarding scan.
+- Driver can complete the trip only after it has started.
+- Traveler cancellation never gives refund or IvoGo Credit.
+- Driver cancellation credit is only granted after confirmation that the trip did not happen.
+- Driver cancellation after a valid boarding scan should be treated as a review case, not an automatic credit case.
+- Chat remains writable for 24 hours after trip completion, then becomes read-only.
+- Chat should not expose phone numbers or WhatsApp links.
+- Chat is grouped by trip to reduce private bypass.
+- Chat becomes read-only after the post-trip 24h window.
+- Voice messages should also be moderated later in production if needed.
+- In V1 prototype, only text contact filtering is implemented; audio moderation can be future work.
+- Credit must never be trusted from frontend values.
+- Credit balance must be calculated server-side in production.
+- Credit should be stored as ledger transactions.
+- Traveler cancellation never gives credit.
+- Driver cancellation credit requires verification that the trip did not happen.
+- If passengers give conflicting answers, the case should go to manual review.
+- Credit cannot be transferred between users in V1.
+- Phone numbers should not be directly exposed in chat.
+- Profile photo helps reduce fake profiles.
+- One verified phone number should map to one user account in production.
+- Sensitive identity changes like phone number change should require extra verification later.
+- Only completed and boarded trips can receive reviews.
+- Duplicate reviews for the same trip and user pair are blocked.
+- Reviews must not expose contact information.
+- Reviews must be verified server-side in production.
+- Fake reviews should be prevented by requiring a completed booking.
+- Review abuse should be reportable in a future reports/disputes feature.
+- Driver cancellation requires traveler confirmation before any credit decision.
+- Confirmation should be collected from all confirmed travelers when possible.
+- Conflicting or uncertain traveler responses trigger manual review.
+- No automatic credit can be created after the first valid QR scan.
+- Report descriptions must not contain phone numbers, emails, WhatsApp links, or suspicious contact links.
+- Reports and disputes must be stored server-side in production.
+- Admin decisions on reports, disputes, and credit must be auditable.
+- Driver verification must be manually reviewed before granting a verified badge.
+- Admin decisions must be written to an auditable server-side log.
+- Credit approval must be calculated and written server-side in production.
+- Conflicting cancellation responses must be reviewed by an authorized admin.
+- Admin can flag suspicious users, trips, reviews, reports, and disputes.
+- No admin action may rely only on frontend state in production.
+- Only authorized admin roles may send platform notifications.
+- Mass notifications must record the admin identity, audience, content, timestamp, and delivery result.
+- User targeting must be resolved server-side to prevent forged or unintended recipients.
+- Urgent and mass messages should require rate limits and additional confirmation in production.
